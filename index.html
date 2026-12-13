@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<title>邻片判读 · Section Review</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script></head>
+<body>
+<header><div class="bar"><div class="brand"><img src="icon.svg" width="35" height="35" alt="">邻片判读 <span>SECTION REVIEW</span></div>
+<div class="tools"><span id="local" hidden></span><button id="guide">判读说明</button><button id="import" hidden>导入</button><button id="export" class="primary" hidden>导出答卷 ↓</button><input id="file" type="file" accept="application/json,.json" hidden></div></div></header>
+<noscript>此页面需要启用 JavaScript。</noscript>
+<main>
+<section id="gate">
+<div class="cover"><div class="pair" aria-hidden="true"><i></i><i></i></div><div class="kicker">独立阅片 &nbsp; / &nbsp; 研究用途</div><h1>跨切片核图判读</h1><p>比较两张相邻切片中的核染色图像，独立判断标记对象在另一侧是否有对应。无法确定时请保留未决。</p></div>
+<div class="entry"><h2>打开你的阅片任务</h2><p id="gateText">请直接打开组织者分给你的专属链接，或将完整链接粘贴到下方。</p><label for="invite">专属链接或访问码</label>
+<input type="password" id="invite" spellcheck="false" autocomplete="off" placeholder="仅在本机解锁图像">
+<button class="primary" id="enter">进入判读 →</button>
+<p id="gateError" role="alert"></p><small>建议使用电脑浏览器。请勿转发个人链接，也不要使用无痕模式。</small></div>
+</section>
+<section id="app" hidden>
+<div class="progress"><div><div class="row"><strong id="reader"></strong><span class="tag" id="phase"></span><span id="total"></span></div>
+<progress id="overall" value="0" max="20"></progress></div>
+<div class="nav"><label for="batch">任务组</label><select id="batch"></select><label for="field">视野</label><select id="field"></select><button id="pause">暂停</button></div>
+</div>
+<div id="warning" role="alert" hidden></div>
+<div id="work">
+<div class="photos">
+<div class="plates">
+<section><div class="plateLabel"><b><i class="dot orange"></i>左片 · 目标</b><small>橙圈标记</small></div><canvas id="L" width="845" height="845" aria-label="左片核染色图，中心的橙圈指示目标对象"></canvas><label class="light">亮度<input type="range" min="40" max="300" value="100" id="brightL"><output id="valL">100%</output></label></section>
+<section><div class="plateLabel"><b><i class="dot mint"></i>右片 · 选择对应</b><small id="hint">点击对象中心</small></div><canvas id="R" width="845" height="845" aria-label="右片核染色图，请点击对应的对象"></canvas><label class="light">亮度<input type="range" min="40" max="300" value="100" id="brightR"><output id="valR">100%</output></label></section>
+</div>
+<div class="adjust"><label><input id="markers" type="checkbox" checked> 显示右侧对象</label><div class="zoom"><button id="minus" aria-label="缩小">−</button><b id="magnify">1×</b><button id="plus" aria-label="放大">＋</button><button id="reset">重置</button></div></div>
+</div>
+<aside><div class="row"><h2>本例判读</h2><button id="clear">清除</button></div>
+<div class="choice" id="match"><strong>在右片点击对应对象</strong><small>选中后会出现青色圆圈</small></div>
+<button class="choice" id="absent"><strong>未见对应</strong><small>视野充分，判断无对应对象</small></button>
+<button class="choice" id="missing"><strong>疑似漏检</strong><small>看得到疑似对应，但无法选中</small></button>
+<button class="choice" id="unknown"><strong>无法判定</strong><small>多解、信号弱或局部结构不清</small></button>
+<div class="footAction"><p id="state" role="status"></p><div class="go"><button id="previous">← 上一例</button><button id="next" class="primary">下一例 →</button></div></div>
+</aside>
+</div>
+<div class="sub"><p id="tip">独立判断，不必勉强配对。放大后拖动图像可同步平移。</p><button id="resume">前往未答视野 ↗</button></div>
+</section>
+<section id="finish" hidden><div class="kicker" id="ending"></div><h1 id="endTitle"></h1><p id="endDetail"></p>
+<div class="endButtons"><button class="primary" id="saveEnd">导出答卷 ↓</button><button id="back">回看答案</button></div>
+<div id="goFormal"><hr><label><input id="ready" type="checkbox"> 已导出试标答卷，并已收到开始正式判读的通知</label><button id="study" disabled>开始正式判读 →</button></div>
+</section>
+<footer><span>仅供研究 &nbsp;·&nbsp; 答案保存在本机，导出后请私下交还组织者</span><span>图像来源 &nbsp; HTAN TNP-TMA &nbsp; / &nbsp; COEXIST &nbsp;·&nbsp; v1</span></footer>
+</main>
+<dialog id="help"><div class="row"><h2>判读说明</h2><button id="closeHelp">关闭 ×</button></div>
+<ol><li>请独立完成。先做 20 个试标视野，导出后等待组织者通知。正式部分分 14 组，每组 24 例，顺序按人打乱。</li>
+<li>左图橙圈指示目标。两图已对齐，灰度分别拉伸。结合邻近核的形态和排列判断。右图小点表示可选对象的中心，未按匹配距离筛选。部分对象来自核峰检测，可能有误检或漏检。</li>
+<li>只有确认有对应时才点击右图小点。青色圆圈表示已选中，点击其他点即可改选。放大后可拖动平移。看得到疑似对应却没有可选点时，选“疑似漏检”。</li>
+<li>若视野充分且认为确实没有对应，选“未见对应”。空白图像、边缘、信号不足、多个候选或不确定时，选“无法判定”。不需要猜最近的对象。</li>
+<li>每次选择自动记录，可返回修改。短暂停留会计时。离开请点暂停。使用同一浏览器和链接可恢复，请勿同时打开多个窗口。每组结束建议导出一次，换设备可导入上次答卷。不要在同一设备上与他人共用专属链接。</li></ol>
+<small>不需要姓名或 GitHub 账号。网页仅下载加密任务，答卷含匿名代号、选择和停留时长。此页面不自动上传答案。请勿公开专属链接、截图或答卷。仅供研究。</small>
+</dialog>
+<dialog id="rest"><h2 id="restTitle">已暂停</h2><p id="restInfo">休息期间不计时，已记录的答案保留。</p><div class="endButtons"><button id="restSave">导出当前答卷</button><button class="primary" id="continue">继续判读 →</button></div></dialog>
+</body></html>

@@ -1,0 +1,5 @@
+# Section Review
+
+A browser-based independent review tool for aligned microscopy fields. The static site serves a reader interface and encrypted batches. Use your organizer-provided invitation to open your assigned task. Invitation keys and field mappings are excluded from the repository. The viewer stores progress locally and does not send responses to the repository or a collection server. Export and return your JSON file privately. Please do not post invitations, images or answers publicly.
+
+Research use only. Nuclear images are derived from the Human Tumor Atlas Network TNP-TMA project via the [HTAN data portal](https://humantumoratlas.org/data-access) and NCI CRDC. Two examples use the registered coordinates in [COEXIST](https://doi.org/10.1371/journal.pcbi.1013325). For HTAN see [Rozenblatt-Rosen et al.](https://doi.org/10.1016/j.cell.2020.03.053) and [HTAN data sharing](https://doi.org/10.1038/s41592-025-02643-0). Images show only nuclear signals. Review tasks are experimental and do not provide clinical interpretation.
